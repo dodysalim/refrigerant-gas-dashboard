@@ -1,10 +1,11 @@
 /**
- * GasRef Pro - Main Application Logic (ES6 Javascript)
- * Handles tab navigation, search/filtering, Chart.js, calculators and simulations.
+ * KrioMetrics - Lógica de aplicación / Application logic (ES6 JavaScript)
+ * Navegación, filtros, gráficos y simulaciones / Navigation, filters, charts and simulations.
  */
 
 document.addEventListener("DOMContentLoaded", () => {
-    // --- ESTADO GLOBAL ---
+    // --- ESTADO GLOBAL / GLOBAL STATE ---
+    const { t, localizeGas, makeChart } = window.KrioI18n;
     let dataset = []; // Datos de refrigerantes cargados del JSON
     let activeFilters = {
         search: "",
@@ -21,7 +22,7 @@ document.addEventListener("DOMContentLoaded", () => {
     let calcPTChart = null;
     let compareChart = null;
 
-    // --- ELEMENTOS DEL DOM ---
+    // --- ELEMENTOS DEL DOM / DOM ELEMENTS ---
     // Navegación
     const menuItems = document.querySelectorAll(".menu-item");
     const sections = document.querySelectorAll(".content-section");
@@ -153,11 +154,11 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     });
 
-    // --- CARGA DE DATOS ---
+    // --- CARGA DE DATOS / DATA LOADING ---
     async function loadData() {
         // Bypass de CORS si el archivo se abre con file:// leyendo el script precargado
         if (window.REFRIGERANTS_DATA && window.REFRIGERANTS_DATA.length > 0) {
-            dataset = window.REFRIGERANTS_DATA;
+            dataset = window.REFRIGERANTS_DATA.map(localizeGas);
             console.log("[+] Dataset cargado localmente (CORS Bypass exitoso):", dataset.length, "gases.");
             initializeDashboard();
             return;
@@ -169,7 +170,7 @@ document.addEventListener("DOMContentLoaded", () => {
             if (!response.ok) {
                 throw new Error("HTTP error " + response.status);
             }
-            dataset = await response.json();
+            dataset = (await response.json()).map(localizeGas);
             console.log("[+] Dataset cargado con éxito via fetch:", dataset.length, "gases.");
             
             initializeDashboard();
@@ -217,7 +218,7 @@ document.addEventListener("DOMContentLoaded", () => {
         // Selector de la calculadora, comparador y ciclo
         let optionsHtml = "";
         dataset.forEach(gas => {
-            optionsHtml += `<option value="${gas.refrigerant_key}">${gas.ashrae_name} (${gas.compound_type})</option>`;
+            optionsHtml += `<option value="${gas.refrigerant_key}">${gas.ashrae_name} (${t(gas.compound_type)})</option>`;
         });
         
         calcGasSelect.innerHTML = optionsHtml;
@@ -228,7 +229,7 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    // --- SISTEMA DE FILTRADO Y BÚSQUEDA ---
+    // --- SISTEMA DE FILTRADO Y BÚSQUEDA / FILTERING AND SEARCH ---
     function registerFiltersEvents() {
         // Búsqueda por texto
         searchInput.addEventListener("input", (e) => {
@@ -399,7 +400,7 @@ document.addEventListener("DOMContentLoaded", () => {
             tableBody.appendChild(tr);
         });
 
-        // --- ACTUALIZACIÓN DINÁMICA DE MÉTRICAS ---
+        // --- ACTUALIZACIÓN DINÁMICA DE MÉTRICAS / DYNAMIC METRIC UPDATE ---
         const metricTotalGases = document.getElementById("metric-total-gases");
         const metricAvgGwp = document.getElementById("metric-avg-gwp");
         const metricPctOdp = document.getElementById("metric-pct-odp");
@@ -643,7 +644,7 @@ document.addEventListener("DOMContentLoaded", () => {
             else if (gas.category === "Industrial") industrialData.push(pt);
         });
 
-        scatterChart = new Chart(ctx, {
+        scatterChart = makeChart(ctx, {
             type: 'scatter',
             data: {
                 datasets: [
@@ -717,7 +718,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const labels = Object.keys(counts);
         const data = Object.values(counts);
 
-        donutChart = new Chart(ctx, {
+        donutChart = makeChart(ctx, {
             type: 'doughnut',
             data: {
                 labels: labels,
@@ -947,7 +948,7 @@ document.addEventListener("DOMContentLoaded", () => {
             showLine: false
         });
 
-        calcPTChart = new Chart(ctx, {
+        calcPTChart = makeChart(ctx, {
             type: 'line',
             data: {
                 labels: labels,
@@ -1065,7 +1066,7 @@ document.addEventListener("DOMContentLoaded", () => {
             compareChart.destroy();
         }
 
-        compareChart = new Chart(ctx, {
+        compareChart = makeChart(ctx, {
             type: 'line',
             data: {
                 labels: labels,

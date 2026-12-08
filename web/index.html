@@ -11,6 +11,12 @@
     <!-- Chart.js CDN -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <link rel="stylesheet" href="styles.css">
+    <style>
+      .ui-language { display:flex; align-items:center; gap:.4rem; color:var(--text-secondary); font-size:.8rem; white-space:nowrap; }
+      .ui-language select { background:#171e2b; color:#eef2ff; border:1px solid #536278; border-radius:6px; padding:.5rem; font:inherit; }
+      .catalog-notice { border:1px solid #52677a; border-radius:8px; color:var(--text-secondary); padding:.75rem 1rem; margin:0 0 1rem; font-size:.84rem; line-height:1.5; }
+      .header-actions { flex-wrap:wrap; }
+    </style>
 </head>
 <body>
     <div class="app-container">
@@ -65,9 +71,10 @@
                         <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="search-icon"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
                         <input type="text" id="global-search" placeholder="Buscar R-134a, R-717, R-290, fórmula...">
                     </div>
-                    <div class="theme-badge">MODO OSCURO</div>
+                    <label class="ui-language" for="uiLanguage">ES / EN <select id="uiLanguage" aria-label="Idioma / Language"><option value="es">Español</option><option value="en">English</option></select></label><div class="theme-badge">MODO OSCURO</div>
                 </div>
             </header>
+            <p class="catalog-notice">Proyecto educativo: datos y curvas estimadas del catálogo; no constituyen validación de ingeniería ni autorización de sustitución.</p>
 
             <!-- Sección 1: DASHBOARD GENERAL -->
             <section id="sec-dashboard" class="content-section active">
@@ -141,7 +148,7 @@
                                 <option value="HCFC">HCFC (Hidroclorofluorocarbonos)</option>
                                 <option value="HFC">HFC (Hidrofluorocarbonos)</option>
                                 <option value="HFO">HFO (Hidrofluoroolefinas)</option>
-                                <option value="HFO/HFC">Mezclas HFO/HFC</option>
+                                <option value="Blend">Mezclas</option>
                                 <option value="HC">HC (Hidrocarburos)</option>
                                 <option value="Natural">Naturales (CO2, NH3, H2O, etc.)</option>
                             </select>
@@ -151,7 +158,7 @@
                             <label for="filter-safety" class="filter-label">Seguridad ASHRAE</label>
                             <select id="filter-safety" class="filter-select">
                                 <option value="all">Todos los grupos</option>
-                                <option value="A1">A1 (Seguridad Máxima)</option>
+                                <option value="A1">A1 (menor toxicidad, sin propagación de llama)</option>
                                 <option value="A2L">A2L (Ligeramente Inflamable)</option>
                                 <option value="A2">A2 (Moderadamente Inflamable)</option>
                                 <option value="A3">A3 (Altamente Inflamable)</option>
@@ -203,7 +210,7 @@
                                         <th>Seguridad</th>
                                         <th>Ebullición</th>
                                         <th>Aceite Primario</th>
-                                        <th>Sustituto Recomendado</th>
+                                        <th>Alternativas del catálogo</th>
                                         <th>Acción</th>
                                     </tr>
                                 </thead>
@@ -368,7 +375,7 @@
             <section id="sec-comparator" class="content-section">
                 <div class="comparator-setup glass">
                     <h2 class="section-title">Análisis Comparativo de Sustitutos</h2>
-                    <p class="section-desc">Seleccione hasta 3 gases refrigerantes para contrastar directamente sus curvas P-T y analizar la viabilidad técnica como drop-in.</p>
+                    <p class="section-desc">Seleccione hasta 3 gases para contrastar curvas P-T; esto no establece compatibilidad de sustitución.</p>
                     
                     <div class="compare-selector-row">
                         <div class="select-col">
@@ -421,7 +428,7 @@
                                     <td id="comp-type-gas3">-</td>
                                 </tr>
                                 <tr>
-                                    <td>Sustituto Recomendado</td>
+                                    <td>Alternativas del catálogo</td>
                                     <td id="comp-replacement-gas1" style="font-weight: bold; color: var(--color-accent);">-</td>
                                     <td id="comp-replacement-gas2" style="font-weight: bold; color: var(--color-accent);">-</td>
                                     <td id="comp-replacement-gas3" style="font-weight: bold; color: var(--color-accent);">-</td>
@@ -470,7 +477,7 @@
                     <div class="compare-chart-panel glass">
                         <div class="chart-card-header">
                             <h3>Superposición de Curvas de Presión de Burbuja</h3>
-                            <p class="chart-subtitle">Visualización del deslizamiento de presión y compatibilidad operativa</p>
+                            <p class="chart-subtitle">Visualización de diferencias de presión y rangos operativos</p>
                         </div>
                         <div class="chart-wrapper">
                             <canvas id="compareChart"></canvas>
@@ -530,7 +537,7 @@
                                 <div class="stat-box-large">
                                     <span class="stat-name">Relación de Compresión (P_high / P_low)</span>
                                     <strong class="stat-value text-warning" id="cycle-comp-ratio">5.56</strong>
-                                    <p class="stat-desc">Una relación inferior a 6.0 es recomendable para proteger la vida útil del compresor.</p>
+                                    <p class="stat-desc">Relación calculada con las presiones absolutas del modelo; consulta las especificaciones del compresor.</p>
                                 </div>
                             </div>
                         </div>
@@ -769,11 +776,11 @@
                          <p id="modal-description">Cargando...</p>
                     </div>
 
-                    <!-- Tarjeta premium de Sustituto Oficial Recomendado -->
+                    <!-- Tarjeta premium de Alternativas registradas en el catálogo -->
                     <div class="modal-replacement-glow-card" style="background: linear-gradient(135deg, rgba(0, 225, 217, 0.15) 0%, rgba(52, 152, 219, 0.05) 100%); border: 1px solid var(--color-accent); padding: 1rem; border-radius: 12px; display: flex; align-items: center; justify-content: space-between; box-shadow: 0 0 15px var(--color-accent-glow); margin-bottom: 0.5rem;">
                         <div>
-                            <h5 style="color: var(--color-accent); font-family: var(--font-heading); font-size: 0.85rem; text-transform: uppercase; margin: 0; letter-spacing: 0.5px;">🔄 Sustituto Oficial Recomendado</h5>
-                            <p style="font-size: 0.75rem; color: var(--text-secondary); margin: 0.2rem 0 0 0;">Reemplazo ecológico/operativo directo de alta eficiencia:</p>
+                            <h5 style="color: var(--color-accent); font-family: var(--font-heading); font-size: 0.85rem; text-transform: uppercase; margin: 0; letter-spacing: 0.5px;">🔄 Alternativas registradas en el catálogo</h5>
+                            <p style="font-size: 0.75rem; color: var(--text-secondary); margin: 0.2rem 0 0 0;">Alternativas documentadas; no implican compatibilidad directa.</p>
                         </div>
                         <span id="modal-true-replacement" style="font-family: var(--font-heading); font-size: 1.4rem; font-weight: 800; color: #ffffff; text-shadow: 0 0 8px var(--color-accent-glow); background-color: var(--bg-sidebar); padding: 0.4rem 1rem; border-radius: 8px; border: 1px solid var(--border-color);">Cargando...</span>
                     </div>
@@ -824,9 +831,7 @@
     <!-- Script principal de frontend -->
     <script src="data/refrigerants_dashboard_data.js"></script>
     <script src="data/refrigerants_images_map.js"></script>
+    <script src="i18n.js"></script>
     <script src="app.js"></script>
 </body>
 </html>
-< ! - -   t r i g g e r   d e p l o y   - - > 
- 
- 

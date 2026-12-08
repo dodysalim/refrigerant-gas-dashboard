@@ -22,6 +22,22 @@
 
 ---
 
+
+## 🌐 Dashboard HTML interactivo / Interactive dashboard
+
+[**Abrir en español**](https://dodysalim.github.io/refrigerant-gas-dashboard/web/?ui=es) · [**Open in English**](https://dodysalim.github.io/refrigerant-gas-dashboard/web/?ui=en)
+
+La aplicación web original conserva sus cinco vistas: panel general (55 refrigerantes), calculadora P-T, comparador, ciclo de compresión y modelo estrella. Funciona con HTML, CSS, JavaScript y Chart.js; el selector ES/EN cambia la interfaz, gráficos y fichas del catálogo. Los cálculos y datos de origen se mantienen compartidos. Las fichas en inglés son resúmenes editoriales de las fichas originales, no recomendaciones de sustitución verificadas.
+
+Para ejecutarla localmente, desde la raíz del repositorio:
+
+```bash
+python -m http.server 8000 --directory web
+```
+
+Abre `http://localhost:8000/?ui=es`. Consulta [la documentación web bilingüe](web/README.md) para entender los archivos. Los datos y curvas son educativos y no sustituyen documentación técnica certificada.
+
+
 ## 📌 Resumen en 30 segundos
 
 | | |

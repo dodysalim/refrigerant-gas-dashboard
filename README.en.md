@@ -16,6 +16,22 @@
 
 ---
 
+
+## 🌐 Interactive HTML dashboard / Dashboard HTML
+
+[**Open in English**](https://dodysalim.github.io/refrigerant-gas-dashboard/web/?ui=en) · [**Abrir en español**](https://dodysalim.github.io/refrigerant-gas-dashboard/web/?ui=es)
+
+The original web application preserves its five views: overview (55 refrigerants), P-T calculator, comparator, compression cycle and star schema. Built with HTML, CSS, JavaScript and Chart.js, its ES/EN selector changes interface, charts and catalog details. Both languages share the original computation and data. English catalog descriptions are editorial summaries, not validated replacement recommendations.
+
+To run locally from the repository root:
+
+```bash
+python -m http.server 8000 --directory web
+```
+
+Open `http://localhost:8000/?ui=en`. See the [bilingual web documentation](web/README.md) for the code structure. Educational data and curves do not replace certified technical documentation.
+
+
 ## 📌 At a glance
 
 | | |
