@@ -7,8 +7,10 @@ on:
       - 'src/**'
       - 'dashboard/**'
       - 'data/**'
-      - 'streamlit_app.py'
+      - 'dashboard.py'
       - 'requirements.txt'
+      - 'run_etl.py'
+      - '.github/workflows/deploy.yml'
 
   workflow_dispatch:
     inputs:
@@ -50,11 +52,11 @@ jobs:
         run: |
           python -c "
           import ast, sys
-          with open('streamlit_app.py', 'r') as f:
+          with open('dashboard.py', 'r') as f:
               source = f.read()
           try:
               ast.parse(source)
-              print('✅ streamlit_app.py syntax is valid')
+              print('✅ dashboard.py syntax is valid')
           except SyntaxError as e:
               print(f'❌ Syntax error: {e}')
               sys.exit(1)
@@ -79,12 +81,12 @@ jobs:
     needs: validate-before-deploy
 
     steps:
-      - name: 📣 Notify deployment success
+      - name: 📣 Report successful validation
         run: |
-          echo "## ✅ KrioMetrics Dashboard Deployment" >> $GITHUB_STEP_SUMMARY
+          echo "## ✅ KrioMetrics Dashboard Pre-deployment Validation" >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY
-          echo "**Dashboard URL**: https://kriometrics.streamlit.app" >> $GITHUB_STEP_SUMMARY
-          echo "**Deploy time**: $(date -u)" >> $GITHUB_STEP_SUMMARY
+          echo "**Dashboard URL**: https://refrigerant-explorer.streamlit.app" >> $GITHUB_STEP_SUMMARY
+          echo "**Validation time**: $(date -u)" >> $GITHUB_STEP_SUMMARY
           echo "**Version**: ${{ github.sha }}" >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY
           echo "The KrioMetrics Refrigerant Gas Dashboard has been validated and is ready for Streamlit Cloud." >> $GITHUB_STEP_SUMMARY
