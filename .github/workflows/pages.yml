@@ -6,6 +6,7 @@ on:
       - main
     paths:
       - 'web/**'
+      - 'index.html'
       - 'data/processed/**'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
@@ -32,10 +33,18 @@ jobs:
       - name: Setup Pages
         uses: actions/configure-pages@v4
 
+      # Preserve the portfolio's /web/ URL / Mantener la URL del portafolio.
+      - name: Prepare bilingual site
+        run: |
+          mkdir -p _site/web
+          cp -a web/. _site/web/
+          cp index.html _site/index.html
+          touch _site/.nojekyll
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: './web'
+          path: './_site'
 
       - name: Deploy to GitHub Pages
         id: deployment
